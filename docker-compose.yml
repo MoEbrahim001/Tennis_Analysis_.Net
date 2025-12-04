@@ -1,0 +1,17 @@
+
+version: "3.9"
+services:
+  analyzer:
+    image: tennis-analyzer
+    ports: ["8000:8000"]
+    volumes:
+      - ./uploads:/data/uploads
+      - ./output:/data/output
+  api:
+    build: ./src/tennis.webapi
+    ports: ["5000:8080"]
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      Analyzer__BaseUrl: "http://analyzer:8000"
+      ConnectionStrings__DefaultConnection: "Server=host.docker.internal\SQLEXPRESS;Database=VideoAnalysisDB;Trusted_Connection=True;TrustServerCertificate=True;"
+    depends_on: [analyzer]
